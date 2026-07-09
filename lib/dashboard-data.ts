@@ -36,7 +36,8 @@ export interface DashboardModel {
     subtitle: string
     status: string
     progress: number | null
-    dueLabel: string
+    description: string
+    dueDate: string
   }>
   goals: Array<{
     id: string
@@ -357,37 +358,27 @@ function sortByDateDesc(rows: DashboardRow[]) {
 }
 
 function buildTodayTasks(tasksRows: DashboardRow[]) {
-  const today = startOfDay(new Date()).getTime()
-
   return sortByDateDesc(tasksRows)
-    .filter((row) => {
-      const dueDate = getRowDate(row)
-      const status = readString(row, ['status'])
-
-      if (dueDate) {
-        return startOfDay(dueDate).getTime() === today
-      }
-
-      return !isClosedStatus(status)
-    })
     .slice(0, 5)
     .map((row) => {
-      const title = titleFromRow(row, ['title', 'name', 'task', 'label'], 'Task')
-      const subtitle = readString(row, ['description', 'notes', 'summary']) ?? 'Live task from Supabase'
-      const status = statusLabel(readString(row, ['status']))
-      const progress = readNumber(row, ['progress', 'completion', 'completion_percentage', 'percentage'])
-      const dueDate = getRowDate(row)
+      const dueDate = readDate(row, ['due_date'])
+      const completed = Boolean(row.completed)
 
-     return {
-    id: String(row.id),
-    title,
-    subtitle,
-    status,
-    progress,
-    dueLabel: dueDate
-      ? `${formatDate(dueDate)} at ${formatTime(dueDate)}`
-      : "No due date",
-}
+      return {
+  id: String(row.id),
+  title: String(row.title ?? ""),
+  subtitle: String(row.description ?? ""),
+  description: String(row.description ?? ""),
+  dueDate: String(row.due_date ?? ""),
+  status: completed ? "Done" : "Pending",
+  progress: completed ? 100 : 0,
+  dueLabel: dueDate
+    ? new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "2-digit",
+      }).format(dueDate)
+    : "No due date",
+};
     })
 }
 

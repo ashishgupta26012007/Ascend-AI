@@ -43,12 +43,21 @@ export async function toggleTask(taskId: string, completed: boolean) {
 
   const supabase = await createSupabaseServerClient();
 
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
   const { error } = await supabase
     .from("tasks")
     .update({
       completed,
     })
-    .eq("id", taskId);
+    .eq("id", taskId)
+    .eq("user_id", user.id);
 
   if (error) {
     throw new Error(error.message);
@@ -56,19 +65,58 @@ export async function toggleTask(taskId: string, completed: boolean) {
 
   revalidatePath("/dashboard");
 }
-export async function toggleTask(taskId: string, completed: boolean) {
+
+
+export async function deleteTask(taskId: string) {
+  "use server";
+
   const supabase = await createSupabaseServerClient();
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) throw new Error("Unauthorized");
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
+  const { error } = await supabase
+    .from("tasks")
+    .delete()
+    .eq("id", taskId)
+    .eq("user_id", user.id);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  revalidatePath("/dashboard");
+}
+
+export async function updateTask(
+  taskId: string,
+  title: string,
+  description: string,
+  due_date: string
+) {
+  "use server";
+
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
 
   const { error } = await supabase
     .from("tasks")
     .update({
-      completed,
+      title,
+      description,
+      due_date: due_date || null,
     })
     .eq("id", taskId)
     .eq("user_id", user.id);

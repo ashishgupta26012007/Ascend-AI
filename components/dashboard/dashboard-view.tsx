@@ -1,6 +1,7 @@
 import { AddGoalDialog } from "@/components/goals/AddGoalDialog";
 import { AddTaskDialog } from "@/components/tasks/AddTaskDialog";
 import { toggleTask } from "@/app/actions/task";
+import TaskCard from "@/components/tasks/TaskCard";
 import Link from 'next/link'
 import {
   Activity,
@@ -314,39 +315,13 @@ export function DashboardView({ data }: { data: DashboardModel }) {
     <AddTaskDialog />
   </div>
                 {data.todayTasks.length > 0 ? (
-                  data.todayTasks.map((task) => (
-                    <div key={task.title + task.dueLabel} className="rounded-[1.5rem] border border-border bg-background/55 p-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0">
-                          <p className="font-medium">{task.title}</p>
-                          <p className="mt-1 text-sm leading-6 text-muted-foreground">{task.subtitle}</p>
-                        </div>
-                        <div className="flex items-center gap-2">
-
-  <Badge variant={task.status === "Done" ? "success" : "outline"}>
-    {task.status}
-  </Badge>
-
-  {task.status !== "Done" && (
-    <Button
-      size="sm"
-      onClick={async () => {
-        await toggleTask(task.id, true);
-      }}
-    >
-      ✔
-    </Button>
-  )}
-
-</div>
-                      </div>
-                      <div className="mt-4 flex flex-wrap items-center gap-3">
-                        <TimelineBadge icon={Clock3} label={task.dueLabel} />
-                        {typeof task.progress === 'number' ? <Badge variant="outline">{Math.round(task.progress)}%</Badge> : null}
-                      </div>
-                    </div>
-                  ))
-                ) : (
+  data.todayTasks.map((task) => (
+    <TaskCard
+      key={task.id}
+      task={task}
+    />
+  ))
+) : (
                   <div className="rounded-[1.5rem] border border-dashed border-border bg-background/55 p-6 text-sm leading-6 text-muted-foreground">
                     No tasks are due today. Add a task with today&apos;s date to surface it here.
                   </div>
