@@ -1,0 +1,81 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
+
+export async function createTask(formData: FormData) {
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
+  const title = String(formData.get("title") || "").trim();
+  const description = String(formData.get("description") || "").trim();
+  const deadline = String(formData.get("deadline") || "").trim();
+
+  if (!title) {
+    throw new Error("Task title is required.");
+  }
+
+  const { error } = await supabase
+  .from("tasks")
+  .insert({
+    user_id: user.id,
+    title,
+    due_date: deadline || null,
+    completed: false,
+  });
+
+  if (error) {
+    console.log(error);
+    throw new Error(error?.message || JSON.stringify(error));
+  }
+
+  revalidatePath("/dashboard");
+}
+export async function toggleTask(taskId: string, completed: boolean) {
+  "use server";
+
+  const supabase = await createSupabaseServerClient();
+
+  const { error } = await supabase
+    .from("tasks")
+    .update({
+      completed,
+    })
+    .eq("id", taskId);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  revalidatePath("/dashboard");
+}
+export async function toggleTask(taskId: string, completed: boolean) {
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) throw new Error("Unauthorized");
+
+  const { error } = await supabase
+    .from("tasks")
+    .update({
+      completed,
+    })
+    .eq("id", taskId)
+    .eq("user_id", user.id);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  revalidatePath("/dashboard");
+}
