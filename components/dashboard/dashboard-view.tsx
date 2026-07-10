@@ -4,6 +4,7 @@ import { toggleTask } from "@/app/actions/task";
 import TaskCard from "@/components/tasks/TaskCard";
 import GoalCard from "@/components/goals/GoalCard";
 import AIMentorCard from "@/components/dashboard/AIMentorCard";
+import ResumeUploadDialog from "@/components/resume/ResumeUploadDialog";
 import Link from 'next/link'
 import {
   Activity,
@@ -370,6 +371,21 @@ export function DashboardView({ data }: { data: DashboardModel }) {
 
             <div className="space-y-6">
               <AIMentorCard />
+
+              <Card id="resume" className="bg-card/60">
+    <CardHeader>
+      <CardTitle>AI Resume Analyzer</CardTitle>
+
+      <CardDescription>
+        Upload your resume and receive ATS score, AI feedback,
+        missing skills, and improvement suggestions.
+      </CardDescription>
+    </CardHeader>
+
+    <CardContent>
+      <ResumeUploadDialog />
+    </CardContent>
+  </Card>
 
               <Card className="bg-card/60">
                 <CardHeader>
