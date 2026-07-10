@@ -5,6 +5,9 @@ import TaskCard from "@/components/tasks/TaskCard";
 import GoalCard from "@/components/goals/GoalCard";
 import AIMentorCard from "@/components/dashboard/AIMentorCard";
 import ResumeUploadDialog from "@/components/resume/ResumeUploadDialog";
+import RoadmapGenerator from "@/components/roadmap/RoadmapGenerator";
+import AIChat from "@/components/chat/AIChat";
+
 import Link from 'next/link'
 import {
   Activity,
@@ -386,6 +389,36 @@ export function DashboardView({ data }: { data: DashboardModel }) {
       <ResumeUploadDialog />
     </CardContent>
   </Card>
+
+
+<Card id="roadmap" className="bg-card/60">
+  <CardHeader>
+    <CardTitle>AI Roadmap Generator</CardTitle>
+
+    <CardDescription>
+      Generate a personalized learning roadmap using AI based on your career goal.
+    </CardDescription>
+  </CardHeader>
+
+  <CardContent>
+    <RoadmapGenerator />
+  </CardContent>
+</Card>
+
+<Card id="chat" className="bg-card/60">
+  <CardHeader>
+    <CardTitle>AI Assistant</CardTitle>
+
+    <CardDescription>
+      Chat with your personal AI mentor for coding, resume,
+      roadmap and productivity guidance.
+    </CardDescription>
+  </CardHeader>
+
+  <CardContent>
+    <AIChat />
+  </CardContent>
+</Card>
 
               <Card className="bg-card/60">
                 <CardHeader>

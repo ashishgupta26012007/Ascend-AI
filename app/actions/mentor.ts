@@ -2,6 +2,7 @@
 
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { gemini } from "@/lib/gemini";
+import { generateAIResponse } from "@/lib/ai";
 
 type GoalRow = {
 	title: string | null;
@@ -116,10 +117,19 @@ export async function generateMentorAdvice() {
 		"Keep answer under 120 words.",
 	].join("\n");
 
-	const response = await gemini.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt,
-    });
+	try {
+    return await generateAIResponse(prompt);
+} catch (error) {
+    console.error(error);
 
-	return response.text ?? "";
+    return `
+## AI Mentor is busy
+
+Google Gemini is currently under heavy load.
+
+Please click **Refresh Advice** after a few seconds.
+
+Your dashboard continues to work normally.
+`;
+}
 }

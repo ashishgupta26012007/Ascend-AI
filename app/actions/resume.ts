@@ -2,6 +2,7 @@
 
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { gemini } from "@/lib/gemini";
+import { generateAIResponse } from "@/lib/ai";
 
 type ResumeAnalysis = {
 	score: number;
@@ -94,15 +95,7 @@ if (!resumeText.trim()) {
 	let analysis: ResumeAnalysis;
 
 	try {
-		const response = await gemini.models.generateContent({
-			model: "gemini-2.5-flash",
-			contents: prompt,
-			config: {
-				responseMimeType: "application/json",
-			},
-		});
-
-		const rawText = response.text?.trim() || "";
+		const rawText = await generateAIResponse(prompt, "json");
 
 		if (!rawText) {
 			throw new Error("Gemini returned an empty response.");
