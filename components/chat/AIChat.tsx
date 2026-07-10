@@ -4,6 +4,9 @@ import { useState, useTransition } from "react";
 import { sendMessage } from "@/app/actions/chat";
 import ChatMessage from "./ChatMessage";
 import { Button } from "@/components/ui/button";
+import { useEffect, useRef } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 type Message = {
   role: "user" | "assistant";
@@ -15,13 +18,33 @@ export default function AIChat() {
     {
       role: "assistant",
       message:
-        "👋 Hello! I'm your Ascend AI Assistant.\n\nAsk me anything about coding, resume, roadmap, productivity or career.",
+        `# 👋 Welcome to Ascend AI
+
+I'm your personal AI mentor.
+
+I can help you with:
+
+- Resume Review
+- Coding
+- Roadmaps
+- Interview Prep
+- Career Planning
+- Productivity
+
+Ask me anything 🚀`,
     },
   ]);
 
   const [input, setInput] = useState("");
 
   const [isPending, startTransition] = useTransition();
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+useEffect(() => {
+  bottomRef.current?.scrollIntoView({
+    behavior: "smooth",
+  });
+}, [messages]);
 
   async function handleSend() {
     if (!input.trim()) return;
@@ -66,8 +89,26 @@ export default function AIChat() {
 
   return (
     <div className="space-y-4">
+        <div className="flex flex-wrap gap-2">
 
-      <div className="h-[500px] overflow-y-auto rounded-xl border p-4 space-y-4">
+  {[
+    "Create today's study plan",
+    "Review my resume",
+    "How should I learn React?",
+    "Suggest my next goal",
+  ].map((prompt) => (
+    <button
+      key={prompt}
+      onClick={() => setInput(prompt)}
+      className="rounded-full border border-border bg-background/60 px-3 py-1.5 text-xs transition hover:bg-primary hover:text-primary-foreground"
+    >
+      {prompt}
+    </button>
+  ))}
+
+</div>
+
+      <div className="h-[500px] overflow-y-auto rounded-2xl border border-border bg-background/40 p-4 space-y-4">
 
         {messages.map((msg, index) => (
           <ChatMessage
@@ -75,14 +116,15 @@ export default function AIChat() {
             role={msg.role}
             message={msg.message}
           />
+          
         ))}
-
+        <div ref={bottomRef} />
       </div>
 
       <div className="flex gap-3">
 
         <input
-          className="flex-1 rounded-xl border px-4 py-3"
+          className="flex-1 rounded-2xl border border-border bg-background/60 px-4 py-3 outline-none transition focus:ring-2 focus:ring-primary"
           placeholder="Ask Ascend AI..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -94,10 +136,11 @@ export default function AIChat() {
         />
 
         <Button
-          onClick={handleSend}
-          disabled={isPending}
-        >
-          {isPending ? "..." : "Send"}
+  className="rounded-2xl px-6"
+  onClick={handleSend}
+  disabled={isPending}
+>
+          {isPending ? "Thinking..." : "Send"}
         </Button>
 
       </div>

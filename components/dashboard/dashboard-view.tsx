@@ -6,14 +6,14 @@ import GoalCard from "@/components/goals/GoalCard";
 import AIMentorCard from "@/components/dashboard/AIMentorCard";
 import ResumeUploadDialog from "@/components/resume/ResumeUploadDialog";
 import RoadmapGenerator from "@/components/roadmap/RoadmapGenerator";
-import AIChat from "@/components/chat/AIChat";
+import FloatingChat from "@/components/chat/FloatingChat";
+import NotificationBell from "@/components/dashboard/NotificationBell";
 
 import Link from 'next/link'
 import {
   Activity,
   ArrowUpRight,
   BarChart3,
-  Bell,
   Bot,
   CalendarDays,
   Clock3,
@@ -228,10 +228,7 @@ export function DashboardView({ data }: { data: DashboardModel }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <Button variant="outline" size="icon" className="relative size-11 rounded-2xl border-border bg-background/60">
-                  <Bell className="size-4" />
-                  {data.notificationCount > 0 ? <span className="absolute right-2 top-2 size-2 rounded-full bg-primary" /> : null}
-                </Button>
+               <NotificationBell />
 
                 <div className="flex items-center gap-3 rounded-2xl border border-border bg-background/60 px-3 py-2.5">
                   <Avatar className="size-10 border border-border bg-muted">
@@ -336,7 +333,7 @@ export function DashboardView({ data }: { data: DashboardModel }) {
             </Card>
           </section>
 
-          <section className="grid gap-6 xl:grid-cols-[1.22fr_0.78fr]">
+         <section className="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(420px,0.95fr)] items-start">
             <Card id="goals" className="scroll-mt-24 bg-card/60">
               <CardHeader>
                 <div className="flex items-center justify-between gap-4">
@@ -356,7 +353,7 @@ export function DashboardView({ data }: { data: DashboardModel }) {
   </div>
 </div>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="max-h-[780px] overflow-y-auto space-y-5 pr-2">
                 {data.goals.length > 0 ? (
                   data.goals.map((goal) => (
   <GoalCard
@@ -372,10 +369,13 @@ export function DashboardView({ data }: { data: DashboardModel }) {
               </CardContent>
             </Card>
 
-            <div className="space-y-6">
+            <div className="sticky top-24 space-y-6 self-start">
               <AIMentorCard />
 
-              <Card id="resume" className="bg-card/60">
+              <Card
+  id="resume"
+  className="bg-card/60"
+>
     <CardHeader>
       <CardTitle>AI Resume Analyzer</CardTitle>
 
@@ -385,14 +385,16 @@ export function DashboardView({ data }: { data: DashboardModel }) {
       </CardDescription>
     </CardHeader>
 
-    <CardContent>
+    <CardContent className="pt-0">
       <ResumeUploadDialog />
     </CardContent>
   </Card>
 
 
-<Card id="roadmap" className="bg-card/60">
-  <CardHeader>
+<Card
+  id="roadmap"
+  className="bg-card/60"
+>  <CardHeader>
     <CardTitle>AI Roadmap Generator</CardTitle>
 
     <CardDescription>
@@ -400,27 +402,14 @@ export function DashboardView({ data }: { data: DashboardModel }) {
     </CardDescription>
   </CardHeader>
 
-  <CardContent>
+  <CardContent className="pt-0">
     <RoadmapGenerator />
   </CardContent>
 </Card>
 
-<Card id="chat" className="bg-card/60">
-  <CardHeader>
-    <CardTitle>AI Assistant</CardTitle>
 
-    <CardDescription>
-      Chat with your personal AI mentor for coding, resume,
-      roadmap and productivity guidance.
-    </CardDescription>
-  </CardHeader>
 
-  <CardContent>
-    <AIChat />
-  </CardContent>
-</Card>
-
-              <Card className="bg-card/60">
+              <Card className="bg-card/60 min-h-[420px]">
                 <CardHeader>
                   <div className="flex items-center justify-between gap-4">
                     <div>
@@ -488,6 +477,7 @@ export function DashboardView({ data }: { data: DashboardModel }) {
               </CardContent>
             </Card>
           </section>
+          <FloatingChat />
         </main>
       </div>
     </div>

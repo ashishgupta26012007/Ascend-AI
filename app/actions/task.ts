@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { createNotification } from "./notification";
 
 export async function createTask(formData: FormData) {
   const supabase = await createSupabaseServerClient();
@@ -35,6 +36,11 @@ export async function createTask(formData: FormData) {
     console.log(error);
     throw new Error(error?.message || JSON.stringify(error));
   }
+
+  await createNotification(
+  "📝 New Task Created",
+  `Task "${title}" has been added successfully.`
+);
 
   revalidatePath("/dashboard");
 }

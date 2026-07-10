@@ -44,12 +44,14 @@ export async function generateAIResponse(
       console.error(`AI Attempt ${attempt} failed`, error);
 
       if (attempt === 3) {
-        return "⚠️ AI service is temporarily unavailable. Please try again later.";
-      }
+  throw new Error(
+    "AI service is temporarily unavailable. Please try again later."
+  );
+}
 
       await new Promise((resolve) => setTimeout(resolve, 1500));
     }
   }
 
-  return "⚠️ Unknown AI error.";
+throw new Error("Unknown AI error.");
 }

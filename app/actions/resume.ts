@@ -3,6 +3,7 @@
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { gemini } from "@/lib/gemini";
 import { generateAIResponse } from "@/lib/ai";
+import { createNotification } from "./notification";
 
 type ResumeAnalysis = {
 	score: number;
@@ -96,12 +97,19 @@ if (!resumeText.trim()) {
 
 	try {
 		const rawText = await generateAIResponse(prompt, "json");
+		console.log("RAW AI RESPONSE:");
+console.log(rawText);
 
 		if (!rawText) {
 			throw new Error("Gemini returned an empty response.");
 		}
 
-		analysis = normalizeAnalysis(JSON.parse(stripJsonResponse(rawText)));
+		const cleaned = stripJsonResponse(rawText);
+
+console.log("AI RAW:");
+console.log(cleaned);
+
+analysis = normalizeAnalysis(JSON.parse(cleaned));
 	} catch (error) {
 		throw new Error(error instanceof Error ? error.message : "Unable to analyze the resume right now.");
 	}
@@ -132,5 +140,9 @@ console.log("===========================");
 		throw new Error(insertError.message);
 	}
 
-	return analysis;
+	await createNotification(
+  "📄 Resume Analyzed",
+  `Your resume "${resumeFile.name}" has been analyzed successfully.`
+);
+return analysis;
 }

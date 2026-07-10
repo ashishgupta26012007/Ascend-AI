@@ -1,6 +1,7 @@
 "use server";
 
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { createNotification } from "./notification";
 
 export async function addSkill(
     name: string,
@@ -30,5 +31,10 @@ export async function addSkill(
         throw new Error(error.message);
     }
 
-    return true;
+    await createNotification(
+  "🚀 Skill Added",
+  `Skill "${name}" has been added successfully.`
+);
+
+return true;
 }

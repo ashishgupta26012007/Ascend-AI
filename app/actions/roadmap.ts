@@ -3,6 +3,7 @@
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { gemini } from "@/lib/gemini";
 import { generateAIResponse } from "@/lib/ai";
+import { createNotification } from "./notification";
 
 export async function generateRoadmap(
 	careerGoal: string,
@@ -76,5 +77,10 @@ try {
 		throw new Error(error.message);
 	}
 
-	return parsedRoadmap;
+	await createNotification(
+  "🗺️ Roadmap Generated",
+  `Your ${careerGoal} roadmap has been generated successfully.`
+);
+
+return parsedRoadmap;
 }

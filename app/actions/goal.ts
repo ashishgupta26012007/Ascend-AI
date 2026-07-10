@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { createNotification } from "./notification";
 
 export async function createGoal(formData: FormData) {
   const supabase = await createSupabaseServerClient();
@@ -34,6 +35,10 @@ export async function createGoal(formData: FormData) {
   if (error) {
     throw error;
   }
+  await createNotification(
+  "🎯 New Goal Created",
+  `Goal "${title}" has been added successfully.`
+);
 
   revalidatePath("/dashboard");
 }

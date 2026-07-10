@@ -75,10 +75,18 @@ export default function GoalCard({ goal }: Props) {
 			<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.16),transparent_26%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.08),transparent_30%)] opacity-80" />
 
 			<div className="relative flex flex-col gap-4">
+				<div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+  <div
+    className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 transition-all duration-500"
+    style={{
+      width: `${goal.progress ?? 0}%`,
+    }}
+  />
+</div>
 				<div className="flex items-start justify-between gap-4">
 					<div className="min-w-0 space-y-2">
 						<div className="flex flex-wrap items-center gap-2">
-							<h3 className="truncate text-base font-semibold tracking-tight text-white sm:text-lg">
+							<h3 className="truncate text-lg font-semibold tracking-tight text-white sm:text-lg">
 								{goal.title}
 							</h3>
 							<Badge variant={getStatusVariant(goal.status)}>{goal.status}</Badge>
@@ -94,7 +102,7 @@ export default function GoalCard({ goal }: Props) {
 							type="button"
 							variant="ghost"
 							size="icon"
-							className="size-9 rounded-2xl border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white"
+							className="size-9 rounded-2xl border border-white/10 bg-white/5 text-slate-200 hover:bg-red-500/20 hover:text-white"
 							disabled={pending}
 							onClick={() =>
 								startTransition(async () => {
