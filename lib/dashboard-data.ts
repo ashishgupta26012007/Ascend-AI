@@ -43,8 +43,10 @@ export interface DashboardModel {
     id: string
     title: string
     subtitle: string
+    description: string
+    deadline: string
     status: string
-    progress: number | null
+    progress: number
     updatedLabel: string
   }>
   skills: Array<{
@@ -394,13 +396,17 @@ function buildGoals(goalsRows: DashboardRow[]) {
       const updatedAt = getRowDate(row)
 
       return {
-        id: String(row.id),
-        title,
-        subtitle,
-        status,
-        progress,
-        updatedLabel: updatedAt ? `Updated ${formatDate(updatedAt)}` : 'Recently updated',
-      }
+  id: String(row.id),
+  title,
+  subtitle,
+  description: subtitle,
+  deadline: readString(row, ["deadline"]) ?? "",
+  status,
+  progress: progress ?? 0,
+  updatedLabel: updatedAt
+    ? `Updated ${formatDate(updatedAt)}`
+    : "Recently updated",
+}
     })
 }
 

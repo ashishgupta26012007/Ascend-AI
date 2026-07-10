@@ -1,6 +1,7 @@
 import { ArrowRight, Play, Sparkles, TrendingUp, Target, BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { RadialScore, Sparkline, BarChart } from '@/components/mini-charts'
+import Link from "next/link";
 
 export function Hero() {
   return (
@@ -28,13 +29,15 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
+            <Link href="/login">
             <Button
-              size="lg"
-              className="animated-gradient h-12 border-0 px-7 text-base text-primary-foreground shadow-lg shadow-primary/30 hover:opacity-95"
+                size="lg"
+                className="animated-gradient h-12 border-0 px-7 text-base text-primary-foreground shadow-lg shadow-primary/30 hover:opacity-95"
             >
-              Get Started
-              <ArrowRight className="size-4" />
+               Get Started
+             <ArrowRight className="size-4" />
             </Button>
+          </Link>
             <Button
               size="lg"
               variant="outline"

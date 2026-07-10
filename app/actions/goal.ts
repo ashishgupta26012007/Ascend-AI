@@ -37,3 +37,65 @@ export async function createGoal(formData: FormData) {
 
   revalidatePath("/dashboard");
 }
+
+export async function updateGoal(
+  goalId: string,
+  title: string,
+  description: string,
+  deadline: string
+) {
+  "use server";
+
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
+  const { error } = await supabase
+    .from("goals")
+    .update({
+      title,
+      description,
+      deadline: deadline || null,
+    })
+    .eq("id", goalId)
+    .eq("user_id", user.id);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  revalidatePath("/dashboard");
+}
+
+
+export async function deleteGoal(goalId: string) {
+  "use server";
+
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    throw new Error("Unauthorized");
+  }
+
+  const { error } = await supabase
+    .from("goals")
+    .delete()
+    .eq("id", goalId)
+    .eq("user_id", user.id);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  revalidatePath("/dashboard");
+}

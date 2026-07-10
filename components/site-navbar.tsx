@@ -1,6 +1,8 @@
 'use client'
 
+import Link from "next/link";
 import { useEffect, useState } from 'react'
+import { useRouter } from "next/navigation";
 import { Menu, Sparkles, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -15,6 +17,8 @@ const NAV_LINKS = [
 export function SiteNavbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+
+  const router = useRouter();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -57,11 +61,18 @@ export function SiteNavbar() {
           </div>
 
           <div className="hidden items-center gap-2 md:flex">
-            <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
+           <Button
+              variant="ghost"
+              className="text-muted-foreground hover:text-foreground"
+              onClick={() => router.push("/login")}
+            >
               Login
             </Button>
-            <Button className="animated-gradient border-0 text-primary-foreground shadow-lg shadow-primary/30 hover:opacity-95">
-              Get Started
+           <Button
+              className="animated-gradient border-0 text-primary-foreground shadow-lg shadow-primary/30 hover:opacity-95"
+              onClick={() => router.push("/login")}
+            >
+               Get Started
             </Button>
           </div>
 
@@ -89,11 +100,24 @@ export function SiteNavbar() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2">
-              <Button variant="outline" className="w-full">
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                setOpen(false);
+                router.push("/login");
+                }}
+              >
                 Login
               </Button>
-              <Button className="w-full animated-gradient border-0 text-primary-foreground">
-                Get Started
+              <Button
+                className="w-full animated-gradient border-0 text-primary-foreground"
+                onClick={() => {
+                setOpen(false);
+                router.push("/login");
+                }}
+                >
+                   Get Started
               </Button>
             </div>
           </div>

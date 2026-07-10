@@ -2,6 +2,8 @@ import { AddGoalDialog } from "@/components/goals/AddGoalDialog";
 import { AddTaskDialog } from "@/components/tasks/AddTaskDialog";
 import { toggleTask } from "@/app/actions/task";
 import TaskCard from "@/components/tasks/TaskCard";
+import GoalCard from "@/components/goals/GoalCard";
+import AIMentorCard from "@/components/dashboard/AIMentorCard";
 import Link from 'next/link'
 import {
   Activity,
@@ -353,24 +355,11 @@ export function DashboardView({ data }: { data: DashboardModel }) {
               <CardContent className="space-y-4">
                 {data.goals.length > 0 ? (
                   data.goals.map((goal) => (
-                    <div key={goal.title + goal.updatedLabel} className="rounded-[1.5rem] border border-border bg-background/55 p-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0">
-                          <p className="font-medium">{goal.title}</p>
-                          <p className="mt-1 text-sm leading-6 text-muted-foreground">{goal.subtitle}</p>
-                        </div>
-                        <Badge variant={goal.status === 'Done' ? 'success' : 'outline'}>{goal.status}</Badge>
-                      </div>
-
-                      <div className="mt-4 space-y-3">
-                        <div className="flex items-center justify-between text-sm text-muted-foreground">
-                          <span>{goal.updatedLabel}</span>
-                          <span>{typeof goal.progress === 'number' ? `${Math.round(goal.progress)}%` : 'Live'}</span>
-                        </div>
-                        <Progress value={typeof goal.progress === 'number' ? goal.progress : 40} />
-                      </div>
-                    </div>
-                  ))
+  <GoalCard
+    key={goal.id}
+    goal={goal}
+  />
+))
                 ) : (
                   <div className="rounded-[1.5rem] border border-dashed border-border bg-background/55 p-6 text-sm leading-6 text-muted-foreground">
                     No active goals yet. Create one in Supabase to populate the goals list.
@@ -380,35 +369,7 @@ export function DashboardView({ data }: { data: DashboardModel }) {
             </Card>
 
             <div className="space-y-6">
-              <Card id="mentor" className="scroll-mt-24 bg-card/60">
-                <CardHeader>
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <CardTitle>AI mentor</CardTitle>
-                      <CardDescription>Context-aware guidance driven by live data.</CardDescription>
-                    </div>
-                    <Badge variant="default">Live</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="rounded-[1.5rem] border border-border bg-background/55 p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex size-11 items-center justify-center rounded-2xl animated-gradient text-primary-foreground">
-                        <Bot className="size-5" />
-                      </div>
-                      <div>
-                        <p className="text-sm uppercase tracking-[0.24em] text-muted-foreground">Mentor insight</p>
-                        <p className="mt-1 font-medium text-foreground">{data.mentorInsight}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <StatRow title="Prompt" subtitle="One click direction for the AI mentor" value={data.mentorPrompt} />
-                    <StatRow title="Signals" subtitle="Real data currently feeding the workspace" value={`${data.metrics.xp} XP`} />
-                  </div>
-                </CardContent>
-              </Card>
+              <AIMentorCard />
 
               <Card className="bg-card/60">
                 <CardHeader>
