@@ -12,16 +12,23 @@ export function SignOutButton() {
   const [isSigningOut, setIsSigningOut] = useState(false)
 
   async function handleSignOut() {
-    setIsSigningOut(true)
+  setIsSigningOut(true);
 
-    try {
-      await supabase.auth.signOut()
-      router.replace('/login')
-      router.refresh()
-    } finally {
-      setIsSigningOut(false)
+  try {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      console.error(error);
+      return;
     }
+
+    router.replace("/login");
+  } catch (err) {
+    console.error(err);
+  } finally {
+    setIsSigningOut(false);
   }
+}
 
   return (
     <Button

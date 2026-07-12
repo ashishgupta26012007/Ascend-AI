@@ -327,6 +327,11 @@ function buildWeeklyScore(progressRows: DashboardRow[], tasksRows: DashboardRow[
 }
 
 function buildXp(progressRows: DashboardRow[], tasksRows: DashboardRow[], profile: DashboardRow | null) {
+  const profileXp = readNumber(profile, ["xp", "total_xp", "points"]);
+
+if (typeof profileXp === "number") {
+  return Math.round(profileXp);
+}
   const totalCandidates = progressRows
     .map((row) => readNumber(row, ['total_xp', 'current_xp', 'xp', 'points_total', 'points', 'score']))
     .filter((value): value is number => typeof value === 'number' && Number.isFinite(value))
@@ -343,10 +348,6 @@ function buildXp(progressRows: DashboardRow[], tasksRows: DashboardRow[], profil
     return Math.round(earnedCandidates.reduce((sum, value) => sum + value, 0))
   }
 
-  const profileXp = readNumber(profile, ['total_xp', 'xp', 'points'])
-  if (typeof profileXp === 'number') {
-    return Math.round(profileXp)
-  }
 
   return tasksRows.filter((row) => isClosedStatus(readString(row, ['status']))).length * 25
 }
@@ -391,7 +392,7 @@ function buildGoals(goalsRows: DashboardRow[]) {
     .map((row) => {
       const title = titleFromRow(row, ['title', 'name', 'goal'], 'Goal')
       const subtitle = readString(row, ['description', 'notes', 'summary']) ?? 'Current live goal'
-      const status = statusLabel(readString(row, ['status']))
+const status = statusLabel(readString(row, ['status']))
       const progress = readNumber(row, ['progress', 'completion', 'completion_percentage', 'percentage'])
       const updatedAt = getRowDate(row)
 
@@ -413,17 +414,12 @@ function buildGoals(goalsRows: DashboardRow[]) {
 function buildSkills(skillsRows: DashboardRow[]) {
   return sortByDateDesc(skillsRows)
     .slice(0, 4)
-    .map((row) => {
-      const name = titleFromRow(row, ['name', 'title', 'skill'], 'Skill')
-      const subtitle = readString(row, ['category', 'description', 'level']) ?? 'Tracked in Supabase'
-      const value = readNumber(row, ['progress', 'level', 'score', 'completion', 'completion_percentage'])
-
-      return {
-        name,
-        subtitle,
-        valueLabel: typeof value === 'number' ? `${Math.round(value)}%` : 'Active',
-      }
-    })
+    .map((row) => ({
+      id: String(row.id ?? crypto.randomUUID()),
+      name: titleFromRow(row, ["name"], "Skill"),
+      progress: readNumber(row, ["progress"]) ?? 0,
+      target: readNumber(row, ["target"]) ?? 100,
+    }));
 }
 
 function buildActivities(data: DashboardData) {
@@ -557,8 +553,12 @@ export async function loadDashboardData(supabase: SupabaseClient, user: User): P
     mentorInsight: buildMentorInsight(metrics, goals, todayTasks),
     mentorPrompt: buildMentorPrompt(goals, todayTasks),
     notificationCount: activities.filter((activity) => activity.timestamp >= Date.now() - 7 * 24 * 60 * 60 * 1000).length,
-    completedTasks: tasksRows.filter((row) => isClosedStatus(readString(row, ['status']))).length,
-    openTasks: tasksRows.filter((row) => !isClosedStatus(readString(row, ['status']))).length,
+    completedTasks: tasksRows.filter(
+  (row) => row.completed === true
+).length,
+openTasks: tasksRows.filter(
+  (row) => row.completed !== true
+).length,
     activeSkills: skills.length,
   }
 }

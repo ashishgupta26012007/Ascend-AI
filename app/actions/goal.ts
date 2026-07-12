@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { createNotification } from "./notification";
+import { addXP } from "./xp";
 
 export async function createGoal(formData: FormData) {
   const supabase = await createSupabaseServerClient();
@@ -40,6 +41,7 @@ export async function createGoal(formData: FormData) {
   `Goal "${title}" has been added successfully.`
 );
 
+  await addXP(20);
   revalidatePath("/dashboard");
 }
 

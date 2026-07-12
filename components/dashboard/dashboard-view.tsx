@@ -8,6 +8,10 @@ import ResumeUploadDialog from "@/components/resume/ResumeUploadDialog";
 import RoadmapGenerator from "@/components/roadmap/RoadmapGenerator";
 import FloatingChat from "@/components/chat/FloatingChat";
 import NotificationBell from "@/components/dashboard/NotificationBell";
+import CareerAnalytics from "@/components/dashboard/CareerAnalytics";
+import ProfileEditor from "@/components/profile/ProfileEditor";
+import AddSkillDialog from "@/components/skills/AddSkillDialog";
+import SkillCard from "@/components/skills/SkillCard";
 
 import Link from 'next/link'
 import {
@@ -170,6 +174,7 @@ export function DashboardView({ data }: { data: DashboardModel }) {
           <Separator />
 
           <div className="space-y-4">
+            <AddSkillDialog />
             <Card id="skills" className="bg-card/60">
               <CardHeader className="pb-4">
                 <div className="flex items-center justify-between gap-3">
@@ -182,23 +187,21 @@ export function DashboardView({ data }: { data: DashboardModel }) {
               </CardHeader>
               <CardContent className="space-y-3">
                 {data.skills.length > 0 ? (
-                  data.skills.map((skill) => (
-                    <div key={skill.name} className="rounded-2xl border border-border bg-background/55 p-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <div>
-                          <p className="font-medium">{skill.name}</p>
-                          <p className="text-xs text-muted-foreground">{skill.subtitle}</p>
-                        </div>
-                        <Badge variant="success">{skill.valueLabel}</Badge>
-                      </div>
-                    </div>
-                  ))
+                 data.skills.map((skill, index) => (
+  <SkillCard
+    key={`${skill.id}-${index}`}
+    id={skill.id}
+    name={skill.name}
+    progress={skill.progress}
+    target={skill.target}
+  />
+))
                 ) : (
                   <p className="text-sm leading-6 text-muted-foreground">No skill rows yet. Add a skill record in Supabase to populate this panel.</p>
                 )}
               </CardContent>
             </Card>
-
+                  <ProfileEditor />
             <Card id="settings" className="bg-card/60">
               <CardHeader className="pb-4">
                 <CardTitle className="text-base">Settings</CardTitle>
@@ -371,6 +374,12 @@ export function DashboardView({ data }: { data: DashboardModel }) {
 
             <div className="sticky top-24 space-y-6 self-start">
               <AIMentorCard />
+              <CareerAnalytics
+  xp={data.metrics.xp}
+  activeGoals={data.metrics.activeGoals}
+  completedTasks={data.completedTasks}
+  activeSkills={data.activeSkills}
+/>
 
               <Card
   id="resume"
@@ -421,11 +430,11 @@ export function DashboardView({ data }: { data: DashboardModel }) {
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {data.activities.length > 0 ? (
-                    data.activities.map((activity) => {
+                    data.activities.map((activity, index) => {
                       const Icon = activityIcons[activity.icon]
 
                       return (
-                        <div key={`${activity.title}-${activity.timeLabel}`} className="rounded-[1.4rem] border border-border bg-background/55 p-4">
+                        <div key={`${activity.title}-${activity.timeLabel}-${index}`} className="rounded-[1.4rem] border border-border bg-background/55 p-4">
                           <div className="flex items-start gap-3">
                             <div className="flex size-10 items-center justify-center rounded-2xl bg-primary/12 text-primary">
                               <Icon className="size-4" />

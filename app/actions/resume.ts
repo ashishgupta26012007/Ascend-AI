@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { gemini } from "@/lib/gemini";
 import { generateAIResponse } from "@/lib/ai";
 import { createNotification } from "./notification";
+import { addXP } from "./xp";
 
 type ResumeAnalysis = {
 	score: number;
@@ -144,5 +145,7 @@ console.log("===========================");
   "📄 Resume Analyzed",
   `Your resume "${resumeFile.name}" has been analyzed successfully.`
 );
+await addXP(30);
+
 return analysis;
 }
